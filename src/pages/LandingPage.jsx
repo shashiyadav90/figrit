@@ -33,7 +33,7 @@ import benefitsImg from "../assets/benefits.png";
 import bullseye from "../assets/bullseye.png";
 import chapter from "../assets/chapter.webp";
 import standfor from "../assets/standfor.webp";
-import vision from "../assets/vision.png";
+import vision from "../assets/visions.png";
 import decode from "../assets/decode.png";
 import left from "../assets/left.png";
 import right from "../assets/right.png";
@@ -887,11 +887,10 @@ export default function Landingpage() {
 
       {/* Navigation */}
       <nav
-        className={`fixed inset-x-0 top-0 z-50 border-b border-neutral-100 transition-all duration-500 ${
-          scrolled
+        className={`fixed inset-x-0 top-0 z-50 border-b border-neutral-100 transition-all duration-500 ${scrolled
             ? "bg-white/95 py-2 shadow-sm backdrop-blur-xl"
             : "bg-white/90 py-4 backdrop-blur-xl"
-        }`}
+          }`}
       >
         <div className={`${wrap} flex items-center justify-between gap-4`}>
           <a href="#home" aria-label="FIGRIT home" className="shrink-0">
@@ -917,9 +916,10 @@ export default function Landingpage() {
           <div className="flex items-center gap-2">
             <a
               href={bookingLink}
-              className="inline-flex items-center gap-2 rounded-full bg-[#e3131b] px-5 py-3 text-[16px] font-bold text-white shadow-lg shadow-red-200 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#b80d15]"
+              className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#e3131b] px-3 py-2.5 text-[14px] font-bold text-white shadow-lg shadow-red-200 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#b80d15] sm:px-5 sm:py-3 sm:text-[16px]"
             >
-              Get Early Access <ArrowUpRight size={17} />
+              Get Early Access
+              <ArrowUpRight size={17} className="hidden sm:block" />
             </a>
             <button
               onClick={() => setMenuOpen((v) => !v)}
@@ -1483,9 +1483,8 @@ export default function Landingpage() {
                     data-feature-card
                     key={f.title}
                     data-motion={i % 2 === 0 ? "left" : "right"}
-                    className={`w-full md:w-[88%] ${
-                      i % 2 === 0 ? "md:self-start" : "md:self-end"
-                    }`}
+                    className={`w-full md:w-[88%] ${i % 2 === 0 ? "md:self-start" : "md:self-end"
+                      }`}
                   >
                     <article
                       className={`group relative grid gap-6 overflow-hidden rounded-[28px] p-8 shadow-xl transition-all duration-500 md:grid-cols-[auto_1fr_1.1fr] md:items-center md:gap-10 md:p-10 ${t.card}`}
