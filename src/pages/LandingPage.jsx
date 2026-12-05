@@ -38,6 +38,7 @@ import decode from "../assets/decode.png";
 import left from "../assets/left.png";
 import right from "../assets/right.png";
 import align from "../assets/align.png";
+import background from "../assets/background.png";
 
 const bookingLink = "https://marketing.figrit.in/";
 const REALITY_BASE = 100;
@@ -886,7 +887,11 @@ export default function Landingpage() {
 
       {/* Navigation */}
       <nav
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "border-b border-neutral-200 bg-white/90 py-2 shadow-sm backdrop-blur-xl" : "bg-transparent py-5"}`}
+        className={`fixed inset-x-0 top-0 z-50 border-b border-neutral-100 transition-all duration-500 ${
+          scrolled
+            ? "bg-white/95 py-2 shadow-sm backdrop-blur-xl"
+            : "bg-white/90 py-4 backdrop-blur-xl"
+        }`}
       >
         <div className={`${wrap} flex items-center justify-between gap-4`}>
           <a href="#home" aria-label="FIGRIT home" className="shrink-0">
@@ -944,81 +949,108 @@ export default function Landingpage() {
 
       <main id="home">
         {/* ============ HERO ============ */}
-        <section className="relative flex min-h-screen items-center justify-center overflow-hidden pb-24 pt-36">
+        <section className="relative isolate flex min-h-screen flex-col justify-between overflow-hidden bg-[#fff8f8] pt-28 pb-8 sm:pt-32">
+          {/* DESKTOP BACKGROUND IMAGE */}
           <div
-            className="pointer-events-none absolute inset-0"
-            aria-hidden="true"
-          >
-            <div className="fg-glow absolute -top-48 left-1/2 h-[640px] w-[900px] rounded-full bg-[radial-gradient(circle,rgba(227,19,27,.16),transparent_65%)]" />
-            <div
-              className="absolute inset-[-10%] opacity-50"
-              style={{
-                backgroundImage:
-                  "radial-gradient(circle,#d4d4d8 1px,transparent 1px)",
-                backgroundSize: "40px 40px",
-              }}
+            className="absolute inset-0 -z-20 hidden bg-cover bg-center md:block"
+            style={{
+              backgroundImage: `url(${background})`,
+              backgroundPosition: "center center",
+            }}
+          />
+
+          {/* DESKTOP OVERLAY */}
+          <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-white via-white/95 to-white/10 md:block" />
+
+          {/* MOBILE BACKGROUND IMAGE */}
+          <div className="absolute inset-x-0 bottom-0 -z-20 h-[52svh] md:hidden">
+            <img
+              src={background}
+              alt=""
+              className="h-full w-full object-contain object-bottom"
             />
-            <div className="absolute bottom-0 left-0 h-1/3 w-full bg-gradient-to-t from-white to-transparent" />
           </div>
 
-          {/* Floating image cards - stable positioning */}
-          <div className="fg-float-a pointer-events-none absolute left-[3%] top-[22%] z-10 hidden w-[22vw] max-w-[280px] md:block">
-            <div className="overflow-hidden rounded-3xl border border-neutral-200 shadow-2xl">
-              <img
-                src={left}
-                alt=""
-                className="h-full w-full object-cover"
-              />
+          {/* MOBILE BACKGROUND FADE */}
+          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#fff8f8] via-[#fff8f8]/95 via-[52%] to-[#fff0f0]/10 md:hidden" />
+
+          {/* SOFT RED GLOW */}
+          <div className="pointer-events-none absolute -left-40 top-20 -z-10 h-[450px] w-[450px] rounded-full bg-[#e3131b]/[0.06] blur-[100px]" />
+
+          {/* HERO CONTENT */}
+          <div
+            className={`${wrap} relative z-10 grid items-center gap-10 md:grid-cols-[1.08fr_.92fr]`}
+          >
+            {/* LEFT CONTENT */}
+            <div className="max-w-[680px]">
+              <span className={eyebrow}>
+                Understand yourself. Own your direction.
+              </span>
+
+              <h1
+                style={load(150)}
+                className={`${hd} mt-7 text-[clamp(36px,5.2vw,68px)] leading-[1.08] text-black`}
+              >
+                Your Future Needs More Than a Degree.
+                <span className="mt-3 block w-fit bg-[#e3131b] px-3 py-1 text-white">
+                  It Needs Direction.
+                </span>
+              </h1>
+
+              <p style={load(300)} className={`mt-7 max-w-[610px] ${lead}`}>
+                You have potential. But do you know where your strengths stand,
+                what you need to improve and which opportunities are right for
+                you?
+              </p>
+
+              <p style={load(400)} className={`mt-4 max-w-[590px] ${body}`}>
+                FIGRIT helps you understand your skills, identify gaps and
+                discover opportunities that align with your abilities.
+              </p>
+
+              {/* CTA BUTTONS */}
+              <div
+                style={load(550)}
+                className="mt-8 flex flex-col gap-3 sm:flex-row"
+              >
+                <a href="#about" className={btnPrimary}>
+                  Discover FIGRIT <ArrowUpRight size={18} />
+                </a>
+
+                <a href={bookingLink} className={btnGhost}>
+                  Get Early Access
+                </a>
+              </div>
             </div>
+
+            {/* DESKTOP IMAGE SPACE */}
+            <div className="hidden min-h-[450px] md:block" />
           </div>
 
-          <div className="fg-float-b pointer-events-none absolute bottom-[10%] right-[3%] z-10 hidden w-[21vw] max-w-[270px] md:block">
-            <div className="overflow-hidden rounded-3xl border border-neutral-200 shadow-2xl">
-              <img
-                src={right}
-                alt=""
-                className="h-full w-full object-cover"
-              />
+          {/* BENEFITS */}
+          <div
+            style={load(700)}
+            className={`${wrap} relative z-10 mt-8 grid grid-cols-3 gap-2 rounded-3xl border border-white/80 bg-white/90 p-4 shadow-xl backdrop-blur-lg md:mt-10 md:max-w-[680px]`}
+          >
+            <div className="text-center">
+              <Target className="mx-auto mb-2 text-[#e3131b]" size={26} />
+              <p className="text-xs font-bold leading-snug text-neutral-900 sm:text-sm">
+                Know Your Strengths
+              </p>
             </div>
-          </div>
 
-          <div className="relative z-20 mx-auto w-[calc(100%-36px)] max-w-4xl text-center">
-            <span className={`fg-load ${eyebrow}`}>
-              Understand yourself. Own your direction.
-            </span>
-            <h1
-              style={load(150)}
-              className={`fg-load ${hd} mt-6 text-[clamp(40px,6.6vw,80px)] leading-[1.03] text-black`}
-            >
-              Your Future Needs More Than a Degree.
-              <br />
-              <span className="text-[#e3131b]">It Needs Direction.</span>
-            </h1>
-            <p
-              style={load(300)}
-              className={`fg-load ${lead} mx-auto mt-8 max-w-[620px]`}
-            >
-              You have potential. But do you know where your strengths stand,
-              what you need to improve and which opportunities are right for
-              you?
-            </p>
-            <p
-              style={load(400)}
-              className={`fg-load ${body} mx-auto mt-4 max-w-[620px]`}
-            >
-              FIGRIT helps you understand your skills, identify gaps and
-              discover opportunities that align with your abilities.
-            </p>
-            <div
-              style={load(550)}
-              className="fg-load mt-10 flex flex-wrap items-center justify-center gap-4"
-            >
-              <a href="#about" className={btnPrimary}>
-                Discover FIGRIT <ArrowUpRight size={18} />
-              </a>
-              <a href={bookingLink} className={btnGhost}>
-                Get Early Access
-              </a>
+            <div className="border-x border-neutral-200 px-2 text-center">
+              <TrendingUp className="mx-auto mb-2 text-[#e3131b]" size={26} />
+              <p className="text-xs font-bold leading-snug text-neutral-900 sm:text-sm">
+                Identify Your Gaps
+              </p>
+            </div>
+
+            <div className="text-center">
+              <Compass className="mx-auto mb-2 text-[#e3131b]" size={26} />
+              <p className="text-xs font-bold leading-snug text-neutral-900 sm:text-sm">
+                Find the Right Opportunities
+              </p>
             </div>
           </div>
         </section>
@@ -1527,7 +1559,7 @@ export default function Landingpage() {
                   alt="Career direction and skill development"
                   className="h-[400px] w-full object-cover sm:h-[520px]"
                 />
-                
+
                 {/*
                 <div className="absolute inset-x-6 bottom-6 rounded-2xl border border-neutral-200 bg-white/95 p-5 shadow-xl">
                   <p className="text-[16px] font-bold text-[#e3131b]">
