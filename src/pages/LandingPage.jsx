@@ -1030,7 +1030,7 @@ export default function Landingpage() {
           {/* BENEFITS */}
           <div
             style={load(700)}
-            className={`${wrap} relative z-10 mt-8 grid grid-cols-3 gap-2 rounded-3xl border border-white/80 bg-white/90 p-4 shadow-xl backdrop-blur-lg md:mt-10 md:max-w-[680px]`}
+            className="fg-load mt-16 flex flex-wrap items-center justify-start gap-x-7 gap-y-5 border-t border-[#e3131b]/15 pt-7 md:justify-center"
           >
             <div className="text-center">
               <Target className="mx-auto mb-2 text-[#e3131b]" size={26} />
