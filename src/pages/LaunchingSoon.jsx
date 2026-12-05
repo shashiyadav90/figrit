@@ -86,12 +86,12 @@ const LaunchingSoon = () => {
             />
           </a>
 
-          {/* Get Started */}
+          {/* FIGRIT */}
           <a
             href={bookingLink}
             className="px-6 py-3 rounded-full text-white font-bold text-sm sm:text-base bg-[#e85b73] hover:bg-[#d93656] hover:shadow-md transition-all duration-200"
           >
-            Get Started
+            FIGRIT
           </a>
         </nav>
       </header>
@@ -172,13 +172,13 @@ const LaunchingSoon = () => {
             ))}
           </ul>
 
-          {/* Get Started */}
+          {/* FIGRIT */}
           <div className="mt-7">
             <a
               href={bookingLink}
               className="inline-flex items-center justify-center px-10 py-4 rounded-full text-white text-base font-bold bg-gradient-to-r from-[#e8264b] to-[#a8123a] shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-200"
             >
-              Get Started →
+              FIGRIT →
             </a>
             <p className="mt-3 text-sm text-[#6b5a60]">
               Your next career opportunity starts here.

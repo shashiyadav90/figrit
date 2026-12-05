@@ -343,7 +343,7 @@ const faqs = [
     "FIGRIT is designed to provide insights into your career readiness and help you identify areas for improvement. It does not guarantee employment or job placement.",
   ],
   [
-    "How can I get started?",
+    "How can I use FIGRIT?",
     "Register through the website to express your interest and receive information about accessing FIGRIT.",
   ],
   [
@@ -691,6 +691,10 @@ export default function Landingpage() {
     display: inline-block;
   }
 
+  .fg-words span:not(:last-child) {
+    margin-right: .28em;
+  }
+
   .fg-motion-ready .fg-words:not(.is-visible) span {
     opacity: .12;
     transform: translateY(9px);
@@ -887,10 +891,11 @@ export default function Landingpage() {
 
       {/* Navigation */}
       <nav
-        className={`fixed inset-x-0 top-0 z-50 border-b border-neutral-100 transition-all duration-500 ${scrolled
+        className={`fixed inset-x-0 top-0 z-50 border-b border-neutral-100 transition-all duration-500 ${
+          scrolled
             ? "bg-white/95 py-2 shadow-sm backdrop-blur-xl"
             : "bg-white/90 py-4 backdrop-blur-xl"
-          }`}
+        }`}
       >
         <div className={`${wrap} flex items-center justify-between gap-4`}>
           <a href="#home" aria-label="FIGRIT home" className="shrink-0">
@@ -991,9 +996,9 @@ export default function Landingpage() {
                 style={load(150)}
                 className={`${hd} mt-7 text-[clamp(36px,5.2vw,68px)] leading-[1.08] text-black`}
               >
-                Your Future Needs More Than a Degree.
+                Your Future Needs More Than a Degree
                 <span className="mt-3 block w-fit bg-[#e3131b] px-3 py-1 text-white">
-                  It Needs Direction.
+                  It Needs Direction
                 </span>
               </h1>
 
@@ -1014,7 +1019,7 @@ export default function Landingpage() {
                 className="mt-8 flex flex-col gap-3 sm:flex-row"
               >
                 <a href="#about" className={btnPrimary}>
-                  Discover FIGRIT <ArrowUpRight size={18} />
+                  FIGURE IT <ArrowUpRight size={18} />
                 </a>
 
                 <a href={bookingLink} className={btnGhost}>
@@ -1258,7 +1263,7 @@ export default function Landingpage() {
         </section>
 
         {/* ============ WHAT FIGRIT DOES — parallax columns + unique card motion ============ */}
-        <section className="relative overflow-hidden py-24 sm:py-36">
+        <section className="relative overflow-hidden pb-24 pt-12 sm:pb-36 sm:pt-20">
           <div
             className="pointer-events-none absolute -inset-[10%] opacity-40"
             style={{
@@ -1483,8 +1488,9 @@ export default function Landingpage() {
                     data-feature-card
                     key={f.title}
                     data-motion={i % 2 === 0 ? "left" : "right"}
-                    className={`w-full md:w-[88%] ${i % 2 === 0 ? "md:self-start" : "md:self-end"
-                      }`}
+                    className={`w-full md:w-[88%] ${
+                      i % 2 === 0 ? "md:self-start" : "md:self-end"
+                    }`}
                   >
                     <article
                       className={`group relative grid gap-6 overflow-hidden rounded-[28px] p-8 shadow-xl transition-all duration-500 md:grid-cols-[auto_1fr_1.1fr] md:items-center md:gap-10 md:p-10 ${t.card}`}
@@ -1635,6 +1641,14 @@ export default function Landingpage() {
                 abilities with real-world career requirements and make more
                 informed decisions about your future.
               </p>
+              <a
+                href={bookingLink}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-8 inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-[#e3131b] px-8 py-3.5 text-[16px] font-bold text-white shadow-[0_10px_25px_rgba(227,19,27,.20)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#b80d15] hover:shadow-[0_16px_32px_rgba(227,19,27,.28)]"
+              >
+                FIGURE IT <ArrowUpRight size={18} />
+              </a>
             </div>
             <div data-motion="zoom">
               <div className="relative min-h-[300px] overflow-hidden rounded-3xl border border-white/10 bg-neutral-900 shadow-2xl sm:min-h-[430px]">
@@ -1718,7 +1732,7 @@ export default function Landingpage() {
                     rel="noreferrer"
                     className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#e3131b] px-8 py-3 text-[16px] font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#c81018] hover:shadow-[0_12px_30px_rgba(227,19,27,0.3)]"
                   >
-                    Get Started
+                    FIGURE IT
                     <ArrowUpRight size={19} />
                   </a>
                 </div>
@@ -1753,7 +1767,7 @@ export default function Landingpage() {
                 href={bookingLink}
                 className="mt-7 inline-flex items-center gap-2 text-[16px] font-extrabold text-[#e3131b] transition-all hover:gap-3"
               >
-                Get started <ArrowUpRight size={18} />
+                FIGURE IT <ArrowUpRight size={18} />
               </a>
             </div>
             <div className="border-t border-neutral-300">
