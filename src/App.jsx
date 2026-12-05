@@ -1,5 +1,8 @@
-import LaunchingSoon from "./pages/LaunchingSoon.jsx";
+import React from "react";
+import LandingPage from "./pages/LandingPage.jsx";
 
-const App = () => <LaunchingSoon />;
+const App = () => {
+  return <LandingPage />;
+};
 
 export default App;
