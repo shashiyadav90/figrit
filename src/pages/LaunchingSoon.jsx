@@ -89,6 +89,8 @@ const LaunchingSoon = () => {
           {/* FIGRIT */}
           <a
             href={bookingLink}
+            target="_blank"
+            rel="noreferrer"
             className="px-6 py-3 rounded-full text-white font-bold text-sm sm:text-base bg-[#e85b73] hover:bg-[#d93656] hover:shadow-md transition-all duration-200"
           >
             FIGRIT
@@ -176,6 +178,8 @@ const LaunchingSoon = () => {
           <div className="mt-7">
             <a
               href={bookingLink}
+              target="_blank"
+              rel="noreferrer"
               className="inline-flex items-center justify-center px-10 py-4 rounded-full text-white text-base font-bold bg-gradient-to-r from-[#e8264b] to-[#a8123a] shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-200"
             >
               FIGRIT →

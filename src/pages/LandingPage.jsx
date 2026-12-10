@@ -40,7 +40,7 @@ import right from "../assets/right.png";
 import align from "../assets/align.png";
 import background from "../assets/background.png";
 
-const bookingLink = "https://marketing.figrit.in/";
+const bookingLink = "https://app.figrit.in/";
 const REALITY_BASE = 100;
 const REALITY_STEP = 14;
 const gallery = [
@@ -54,13 +54,22 @@ const gallery = [
   image8,
   image9,
 ];
-const sectionIds = ["about", "why", "journey", "features", "students", "faq"];
+const sectionIds = [
+  "about",
+  "why",
+  "journey",
+  "features",
+  "students",
+  "faq",
+  "pricing",
+];
 
 const navLinks = [
   ["About", "#about"],
   ["Why FIGRIT", "#why"],
   ["How It Works", "#journey"],
   ["Features", "#features"],
+  ["Pricing", "#pricing"],
   ["For Students", "#students"],
   ["FAQs", "#faq"],
 ];
@@ -921,6 +930,8 @@ export default function Landingpage() {
           <div className="flex items-center gap-2">
             <a
               href={bookingLink}
+              target="_blank"
+              rel="noreferrer"
               className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#e3131b] px-3 py-2.5 text-[14px] font-bold text-white shadow-lg shadow-red-200 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#b80d15] sm:px-5 sm:py-3 sm:text-[16px]"
             >
               Get Early Access
@@ -1018,11 +1029,21 @@ export default function Landingpage() {
                 style={load(550)}
                 className="mt-8 flex flex-col gap-3 sm:flex-row"
               >
-                <a href="#about" className={btnPrimary}>
+                <a
+                  href={bookingLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={btnPrimary}
+                >
                   FIGURE IT <ArrowUpRight size={18} />
                 </a>
 
-                <a href={bookingLink} className={btnGhost}>
+                <a
+                  href={bookingLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={btnGhost}
+                >
                   Get Early Access
                 </a>
               </div>
@@ -1522,9 +1543,214 @@ export default function Landingpage() {
             </div>
 
             <div data-motion="rise" className="mt-14 text-center">
-              <a href={bookingLink} className={btnPrimary}>
+              <a
+                href={bookingLink}
+                target="_blank"
+                rel="noreferrer"
+                className={btnPrimary}
+              >
                 Discover Your Career Readiness <ArrowUpRight size={18} />
               </a>
+            </div>
+          </div>
+        </section>
+
+        {/* ============ PRICING SECTION ============ */}
+        <section
+          id="pricing"
+          className="relative scroll-mt-20 overflow-hidden bg-[#f7f7f7] py-24 sm:py-32"
+        >
+          {/* Background decoration */}
+          <div
+            className="pointer-events-none absolute inset-0 opacity-40"
+            style={{
+              backgroundImage:
+                "radial-gradient(circle,#d4d4d8 1px,transparent 1px)",
+              backgroundSize: "40px 40px",
+            }}
+          />
+
+          <div className={`${wrap} relative z-10`}>
+            {/* Heading */}
+            <div
+              data-motion="blur"
+              className="mx-auto mb-16 max-w-3xl text-center"
+            >
+              <span className={eyebrow}>Choose Your Experience</span>
+
+              <h2 className={`${h2} mt-5`}>
+                Invest in Your{" "}
+                <span className="text-[#e3131b]">Career Direction.</span>
+              </h2>
+
+              <p className={`${lead} mt-6`}>
+                Start with a clear understanding of where you stand or unlock
+                continuous guidance to move forward with confidence.
+              </p>
+            </div>
+
+            {/* Pricing Cards */}
+            <div className="mx-auto grid max-w-5xl items-stretch gap-8 md:grid-cols-2">
+              {/* FAR CARD */}
+              <div data-motion="left" className="h-full">
+                <article className="group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-neutral-200 bg-white p-8 shadow-[0_15px_50px_rgba(0,0,0,.05)] transition-all duration-500 hover:-translate-y-3 hover:border-[#e3131b]/40 hover:shadow-[0_25px_65px_rgba(0,0,0,.12)] md:p-10">
+                  <div className="mb-7">
+                    <span className="inline-flex rounded-full bg-[#fff0f0] px-4 py-2 text-[13px] font-extrabold uppercase tracking-wider text-[#e3131b]">
+                      Start Here
+                    </span>
+
+                    <h3 className={`${hd} mt-6 text-[30px]`}>
+                      First Analysis Report
+                    </h3>
+
+                    <p className="mt-2 text-[15px] font-medium text-neutral-500">
+                      FAR — Understand where you stand.
+                    </p>
+                  </div>
+
+                  {/* Price */}
+                  <div className="border-b border-neutral-200 pb-8">
+                    <div className="flex items-baseline gap-2">
+                      <span className={`${hd} text-[52px] tracking-tight`}>
+                        $10
+                      </span>
+                      <span className="text-[15px] font-semibold text-neutral-500">
+                        / one-time
+                      </span>
+                    </div>
+
+                    <p className="mt-2 text-[17px] font-bold text-[#e3131b]">
+                      ₹949 INR
+                    </p>
+
+                    <p className="mt-3 text-[14px] font-medium text-neutral-500">
+                      One-time payment. No recurring charges.
+                    </p>
+                  </div>
+
+                  {/* Features */}
+                  <div className="flex-1 py-8">
+                    <p className="mb-6 text-[14px] font-extrabold uppercase tracking-wider text-neutral-500">
+                      What's Included
+                    </p>
+
+                    <ul className="space-y-5">
+                      {[
+                        "First Analysis Report (FAR)",
+                        "Personalized Baseline Insights",
+                      ].map((item) => (
+                        <li key={item} className="flex items-start gap-3">
+                          <CheckCircle2
+                            size={21}
+                            className="mt-0.5 shrink-0 text-[#e3131b]"
+                          />
+                          <span className="text-[16px] font-semibold leading-relaxed text-[#29292d]">
+                            {item}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* CTA */}
+                  <a
+                    href={bookingLink}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-full border-2 border-black px-6 py-3 text-[16px] font-bold text-black transition-all duration-300 hover:border-[#e3131b] hover:bg-[#e3131b] hover:text-white"
+                  >
+                    Get Your FAR
+                    <ArrowUpRight size={19} />
+                  </a>
+                </article>
+              </div>
+
+              {/* TRIGGER VINEE CARD */}
+              <div data-motion="right" className="h-full">
+                <article className="group relative flex h-full flex-col overflow-hidden rounded-[28px] border-2 border-[#e3131b] bg-black p-8 text-white shadow-[0_20px_60px_rgba(227,19,27,.15)] transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_30px_75px_rgba(227,19,27,.25)] md:p-10">
+                  {/* Top accent */}
+                  <div className="absolute right-0 top-0 rounded-bl-2xl bg-[#e3131b] px-5 py-2.5 text-[12px] font-extrabold uppercase tracking-wider text-white">
+                    Full Experience
+                  </div>
+
+                  <div className="mb-7 pr-16">
+                    <span className="inline-flex rounded-full border border-[#ff777c]/40 bg-[#e3131b]/15 px-4 py-2 text-[13px] font-extrabold uppercase tracking-wider text-[#ff777c]">
+                      Go Beyond Analysis
+                    </span>
+
+                    <h3 className={`${hd} mt-6 text-[30px]`}>Trigger Vinee</h3>
+
+                    <p className="mt-2 text-[15px] font-medium text-neutral-400">
+                      Your Companion — Continuous guidance.
+                    </p>
+                  </div>
+
+                  {/* Price */}
+                  <div className="border-b border-white/15 pb-8">
+                    <div className="flex items-baseline gap-2">
+                      <span className={`${hd} text-[52px] tracking-tight`}>
+                        $25
+                      </span>
+                      <span className="text-[15px] font-semibold text-neutral-400">
+                        / one-time
+                      </span>
+                    </div>
+
+                    <p className="mt-2 text-[17px] font-bold text-[#ff777c]">
+                      ₹2,349 INR
+                    </p>
+
+                    <p className="mt-3 text-[14px] font-medium text-neutral-400">
+                      One-time payment. No recurring charges.
+                    </p>
+                  </div>
+
+                  {/* Features */}
+                  <div className="flex-1 py-8">
+                    <p className="mb-6 text-[14px] font-extrabold uppercase tracking-wider text-neutral-400">
+                      Everything Included
+                    </p>
+
+                    <ul className="space-y-5">
+                      {[
+                        "First Analysis Report (FAR)",
+                        "Personalized Baseline Insights",
+                        "Interactive Companion Access",
+                        "Real-Time Trigger Alerts & Tracking",
+                        "Continuous Recommendations",
+                      ].map((item) => (
+                        <li key={item} className="flex items-start gap-3">
+                          <CheckCircle2
+                            size={21}
+                            className="mt-0.5 shrink-0 text-[#ff777c]"
+                          />
+                          <span className="text-[16px] font-semibold leading-relaxed text-neutral-100">
+                            {item}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* CTA */}
+                  <a
+                    href={bookingLink}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-full bg-[#e3131b] px-6 py-3 text-[16px] font-bold text-white shadow-[0_10px_30px_rgba(227,19,27,.25)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#b80d15] hover:shadow-[0_15px_35px_rgba(227,19,27,.4)]"
+                  >
+                    Trigger Vinee
+                    <ArrowUpRight size={19} />
+                  </a>
+                </article>
+              </div>
+            </div>
+
+            {/* Bottom note */}
+            <div data-motion="rise" className="mt-12 text-center">
+              <p className="text-[14px] font-medium text-neutral-500">
+                Your career journey. Your choice. Your next move.
+              </p>
             </div>
           </div>
         </section>
@@ -1765,6 +1991,8 @@ export default function Landingpage() {
               </p>
               <a
                 href={bookingLink}
+                target="_blank"
+                rel="noreferrer"
                 className="mt-7 inline-flex items-center gap-2 text-[16px] font-extrabold text-[#e3131b] transition-all hover:gap-3"
               >
                 FIGURE IT <ArrowUpRight size={18} />
@@ -1826,6 +2054,8 @@ export default function Landingpage() {
                 </p>
                 <a
                   href={bookingLink}
+                  target="_blank"
+                  rel="noreferrer"
                   className="mt-6 inline-flex items-center gap-2 text-[16px] font-bold text-[#ff777c] transition-all hover:gap-3 hover:text-white"
                 >
                   Ready to Figure It Out? <ArrowUpRight size={18} />
